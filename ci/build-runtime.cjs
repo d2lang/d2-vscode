@@ -37,7 +37,11 @@ function stage(dir, destination) {
 }
 try {
   stage(source.Dir, temp);
-  const netpolicy = path.join(temp, "lib/netpolicy/netpolicy.go");
+  // D2 v0.10.0 exposes this package under lib. Newer versions use internal.
+  const internalNetpolicy = path.join(temp, "internal/netpolicy/netpolicy.go");
+  const netpolicy = fs.existsSync(internalNetpolicy)
+    ? internalNetpolicy
+    : path.join(temp, "lib/netpolicy/netpolicy.go");
   const original = fs.readFileSync(netpolicy, "utf8");
   const constructor = "func NewHTTPClient(";
   if (original.split(constructor).length !== 2) {
