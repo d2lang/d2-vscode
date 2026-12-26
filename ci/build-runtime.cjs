@@ -5,8 +5,8 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
-const version = "v0.10.0";
-const checksum = "h1:rEYlzI6SlwQwCYN2yDCLIEHV11ZyBnP/GXFfUwbkn8Q=";
+const version = "v0.12.1";
+const checksum = "h1:bRqJ1T1KeGyGgOlj/2PfTMmTb8cVYRJ2gMT2frGFmeM=";
 const env = { ...process.env, GOTOOLCHAIN: "go1.27.4", GOWORK: "off" };
 const output = path.resolve(__dirname, "../dist/runtime");
 
@@ -37,11 +37,7 @@ function stage(dir, destination) {
 }
 try {
   stage(source.Dir, temp);
-  // D2 v0.10.0 exposes this package under lib. Newer versions use internal.
-  const internalNetpolicy = path.join(temp, "internal/netpolicy/netpolicy.go");
-  const netpolicy = fs.existsSync(internalNetpolicy)
-    ? internalNetpolicy
-    : path.join(temp, "lib/netpolicy/netpolicy.go");
+  const netpolicy = path.join(temp, "internal/netpolicy/netpolicy.go");
   const original = fs.readFileSync(netpolicy, "utf8");
   const constructor = "func NewHTTPClient(";
   if (original.split(constructor).length !== 2) {

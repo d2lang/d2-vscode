@@ -3,7 +3,7 @@
     "prefix": "d2-sequence",
     "body": [
       "${1:request}: {",
-      "\tshape: sequence_diagram",
+      "\tlayout: sequence",
       "\t${2:client} -> ${3:server}: ${4:Request}",
       "\t$3 -> $2: ${5:Response}",
       "}$0"
@@ -14,7 +14,7 @@
     "prefix": "d2-grid",
     "body": [
       "${1:services}: {",
-      "\tgrid-columns: ${2:2}",
+      "\tlayout: grid {columns: ${2:2}}",
       "\t${3:api}",
       "\t${4:worker}",
       "}$0"
