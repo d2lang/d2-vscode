@@ -217,13 +217,11 @@
           "default": "diagram",
           "enum": [
             "diagram",
-            "dagre",
             "elk",
             "tala"
           ],
           "enumDescriptions": [
             "Use the diagram’s layout setting",
-            "The directed graph layout library Dagre",
             "Eclipse Layout Kernel (ELK) with the Layered algorithm",
             "TALA layout"
           ],

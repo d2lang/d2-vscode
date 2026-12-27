@@ -8,8 +8,7 @@ export function previewOptions(uri?: Uri): CompileOptions {
   const theme = config.get("previewTheme", "diagram");
   const sketch = config.get<boolean | null>("previewSketch", null);
   return {
-    layout:
-      layout === "elk" || layout === "tala" || layout === "dagre" ? layout : undefined,
+    layout: layout === "elk" || layout === "tala" ? layout : undefined,
     themeID: theme === "diagram" ? undefined : NameToThemeNumber(theme),
     sketch: sketch ?? undefined,
   };

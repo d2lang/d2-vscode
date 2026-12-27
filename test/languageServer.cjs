@@ -116,9 +116,11 @@ async function checkPreviewSettings() {
     const html = await commands.executeCommand("markdown.api.render", note);
     assert.match(html, /Markdown relative import/);
     await config.update("previewLayout", "dagre", vscode.ConfigurationTarget.Workspace);
+    await render("retired-layout-follows-diagram", {});
+    await config.update("previewLayout", "tala", vscode.ConfigurationTarget.Workspace);
     await config.update("previewTheme", "default", vscode.ConfigurationTarget.Workspace);
     await config.update("previewSketch", false, vscode.ConfigurationTarget.Workspace);
-    await render("editor-overrides", { layout: "dagre", themeID: 0, sketch: false });
+    await render("editor-overrides", { layout: "tala", themeID: 0, sketch: false });
   } finally {
     await compiler.dispose();
     for (const key of ["previewLayout", "previewTheme", "previewSketch"]) {
