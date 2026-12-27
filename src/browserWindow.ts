@@ -13,6 +13,11 @@ export class BrowserWindow {
   webViewPanel: WebviewPanel;
   webView: Webview;
   trackerObject?: D2P;
+  private lastSvg?: string;
+  private busyVisible = false;
+  private toastVisible = false;
+  private toastMessage?: string;
+  private toastList?: string;
 
   constructor(trkObj: D2P) {
     this.trackerObject = trkObj;
@@ -58,6 +63,9 @@ export class BrowserWindow {
           case "refreshPage":
             previewGenerator.generateAll();
             break;
+          case "ready":
+            this.replayState();
+            break;
           case "clickOnTag_A": {
             const f = message.link.trim().toLowerCase();
             const isWeb: boolean = f.startsWith("http://") || f.startsWith("https://");
@@ -98,7 +106,22 @@ export class BrowserWindow {
     this.webViewPanel.reveal();
   }
 
+  private replayState(): void {
+    if (this.lastSvg !== undefined) {
+      this.webView.postMessage({ command: "render", data: this.lastSvg });
+    }
+    if (this.toastMessage !== undefined) {
+      this.webView.postMessage({ command: "setToastMsg", data: this.toastMessage });
+    }
+    if (this.toastList !== undefined) {
+      this.webView.postMessage({ command: "setToastList", data: this.toastList });
+    }
+    this.webView.postMessage({ command: this.toastVisible ? "showToast" : "hideToast" });
+    this.webView.postMessage({ command: this.busyVisible ? "showBusy" : "hideBusy" });
+  }
+
   setSvg(svg: string): void {
+    this.lastSvg = svg;
     this.webView.postMessage({ command: "render", data: svg });
   }
 
@@ -107,26 +130,32 @@ export class BrowserWindow {
   }
 
   showBusy(): void {
+    this.busyVisible = true;
     this.webView.postMessage({ command: "showBusy" });
   }
 
   hideBusy(): void {
+    this.busyVisible = false;
     this.webView.postMessage({ command: "hideBusy" });
   }
 
   showToast(): void {
+    this.toastVisible = true;
     this.webView.postMessage({ command: "showToast" });
   }
 
   hideToast(): void {
+    this.toastVisible = false;
     this.webView.postMessage({ command: "hideToast" });
   }
 
   setToastMsg(msg: string): void {
+    this.toastMessage = msg;
     this.webView.postMessage({ command: "setToastMsg", data: msg });
   }
 
   setToastList(list: string): void {
+    this.toastList = list;
     this.webView.postMessage({ command: "setToastList", data: list });
   }
 

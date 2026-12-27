@@ -204,6 +204,7 @@
 
       window.addEventListener("DOMContentLoaded", () => {
         init();
+        vscode.postMessage({ command: "ready" });
       });
 
       window.addEventListener(
