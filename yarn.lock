@@ -108,10 +108,10 @@
     jsonwebtoken "^9.0.0"
     uuid "^8.3.0"
 
-"@d2lang/d2@0.2.0":
-  version "0.2.0"
-  resolved "https://registry.yarnpkg.com/@d2lang/d2/-/d2-0.2.0.tgz#1c1eb7391f5a3902d8433273a462abfc5324adb6"
-  integrity sha512-jYPttXCdUxYCwSGLZ7ipBxaLWftjvpfUoXnKM+k7DSDs/2DBG4SpedUE3NTKfWas0ppAqqSEXJyySlpViZ858w==
+"@d2lang/d2@0.5.1":
+  version "0.5.1"
+  resolved "https://registry.npmjs.org/@d2lang/d2/-/d2-0.5.1.tgz#7f24aa4a11b310ae7d4c8acbdfe11da4633868b8"
+  integrity sha512-H+mwQ3J1nyFcWughe5KcqY4Hg8bP/p5koetyA/O6Xpwp0Vau0+8QHLt1KarZ5pgFvUlc6AFumqXeC7k1+UQNCQ==
 
 "@discoveryjs/json-ext@^0.5.0":
   version "0.5.7"

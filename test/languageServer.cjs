@@ -96,7 +96,7 @@ async function checkSvgExport() {
 
 async function checkPreviewSettings() {
   const config = workspace.getConfiguration("D2");
-  const source = "vars: {d2-config: {layout-engine: tala; theme-id: 200; sketch: true}}\na -> b\n";
+  const source = "vars: {d2-config: {layout-engine: tala; theme: 200; sketch: true}}\na -> b\n";
   const markdown = await openFile("settings-preview.md", "```d2\n" + source + "```");
   const { D2 } = require(path.join(
     vscode.extensions.getExtension("d2lang.d2lang").extensionPath, "dist/sdk/node-cjs/index.js"

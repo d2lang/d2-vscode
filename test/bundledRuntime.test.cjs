@@ -154,3 +154,28 @@ test("the bundled MCP server lists tools and renders PNG with an empty PATH", {
   assert.equal(image?.mimeType, "image/png");
   assert.equal(Buffer.from(image.data, "base64").subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
 });
+
+test("the bundled CLI and preview renderer accept the default snippets", async (t) => {
+  const { D2 } = require("../dist/sdk/node-cjs/index.js");
+  const compiler = new D2();
+  t.after(() => compiler.dispose());
+  for (const { prefix, body } of Object.values(require("../snippets/d2.json"))) {
+    const defaults = new Map();
+    const source = body.join("\n")
+      .replace(/\$\{(\d+):([^}]+)\}/g, (_, n, value) => {
+        defaults.set(n, value);
+        return value;
+      })
+      .replace(/\$(\d+)/g, (_, n) => defaults.get(n) ?? "");
+    const stdout = await new Promise((resolve, reject) => {
+      const proc = execFile(process.execPath, [launcher, "validate", "--json", "-"], {
+        env: { ...process.env, PATH: "", ELECTRON_RUN_AS_NODE: "1" },
+      }, (err, output) => err ? reject(err) : resolve(output));
+      proc.stdin.end(source);
+    });
+    const result = JSON.parse(stdout);
+    assert.equal(result.valid, true, prefix);
+    assert.equal(result.warning_count, 0, prefix);
+    assert.match(await compiler.renderSVG(source), /<svg\b/, prefix);
+  }
+});
