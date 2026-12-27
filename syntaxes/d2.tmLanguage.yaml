@@ -121,7 +121,7 @@ repository:
         match: '\\\n'
   line_continuation:
     name: constant.character.escape.d2
-    match: '\\\n'
+    match: '\\[ \t]*\n'
   key:
     patterns:
       - name: meta.key.quoted.single.d2
@@ -146,7 +146,7 @@ repository:
           - include: "#key"
           - include: "#error"
       - name: keyword.reserved.d2
-        match: '(?:grid\-gap|vertical\-gap|horizontal\-gap|classes|direction|grid\-columns|grid\-rows|text\-transform|shape|layers|steps|tooltip|font|bold|italic|underline|top|left|icon|constraint|near|opacity|stroke|fill\-pattern|fill|filled|stroke\-width|width|height|double\-border|border\-radius|source\-arrowhead|target\-arrowhead|link|stroke\-dash|font\-size|font\-color|shadow|multiple|3d|animated|class|label|style|vars|scenarios|on_click|src|dst)(?=\s*[\n#;\[\]{}|$''":.<>*&()]|-+-|-+>|-+\*)'
+        match: '(?:grid\-gap|vertical\-gap|horizontal\-gap|classes|direction|grid\-columns|grid\-rows|text\-transform|shape|layers|steps|tooltip|font|bold|italic|underline|top|left|icon|constraint|near|opacity|stroke|fill\-pattern|fill|filled|stroke\-width|width|height|double\-border|border\-radius|source\-arrowhead|target\-arrowhead|link|stroke\-dash|font\-size|font\-color|shadow|multiple|3d|animated|class|label|style|vars|scenarios|on_click|src|dst)(?=\s*[\n#;\[\]{}|$''":.*&()]|<-|-[->])'
       - name: punctuation.period.d2
         match: '\.'
       - name: keyword.operator.glob.d2
@@ -157,17 +157,25 @@ repository:
         match: "&"
       - name: keyword.operator.not_ampersand.d2
         match: "!&"
-      - name: entity.name.tag.unquoted.d2
-        begin: '(?=[^[:space:]\n#;\[\]{}|$''":.<>*&()])(?!-+-)(?!-+>)(?!-+\*)'
-        end: '(?=\s*[\n#;\[\]{}|$:.<>*&()]|-+-|-+>|-+\*)'
-        patterns:
-          - include: "#escape"
+      # A shaft ends before the next key, even when that key starts with
+      # a wildcard or an angle bracket. A backslash can continue the shaft.
       - name: meta.key.edge.d2
-        captures: { 0: { name: punctuation.edge.d2 } }
-        begin: '[\-<>]+'
-        end: '(?=[^\-<>])'
+        begin: '(?:<-*|-+)(?=\\[ \t]*\n)'
+        beginCaptures: { 0: { name: punctuation.edge.d2 } }
+        end: '^(?![ \t]*-*\\[ \t]*\n)[ \t]*(-*>?)'
+        endCaptures: { 1: { name: punctuation.edge.d2 } }
         patterns:
           - include: "#line_continuation"
+          - name: punctuation.edge.d2
+            match: '-+'
+      - name: meta.key.edge.d2
+        captures: { 0: { name: punctuation.edge.d2 } }
+        match: '<-+>?|--+>?|->'
+      - name: entity.name.tag.unquoted.d2
+        begin: '(?=[^[:space:]\n#;\[\]{}|$''":.*&()])'
+        end: '(?=\s*[\n#;\[\]{}|$:.*&()]|<-|-[->]|<\\[ \t]*\n)'
+        patterns:
+          - include: "#escape"
   null:
     name: constant.language.null.d2
     match: 'null(?=\s|\n)'
